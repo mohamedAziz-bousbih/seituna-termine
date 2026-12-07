@@ -147,11 +147,11 @@ Familienberatung nach Termin mit dem Sheikh. Den Termin vereinbaren Sie per What
 Alle Dienste`,
 
   // The message that is typed in WhatsApp for the person.
-  // {service} = the service name, {name} and {topic} = what the person typed (empty if they typed nothing).
+  // {service} = the Arabic service name, {name} and {topic} = what the person typed (empty if they typed nothing).
   message: `السلام عليكم
-الخدمة / Anliegen: {service}
-الاسم / Name: {name}
-ملخص الموضوع / Zusammenfassung: {topic}`,
+الخدمة: {service}
+الاسم: {name}
+ملخص الموضوع: {topic}`,
 };
 /* ==========================================  END OF TEXTS  ========================================== */
 </script>
@@ -417,9 +417,15 @@ Kontakt zum Sheikh per WhatsApp: <a href="https://wa.me/4915212942508">0152 1294
       }).join("") + "</nav></div>";
   }
 
+  // Only the Arabic line(s) of the service name, for the WhatsApp message.
+  function arabicName(s) {
+    var ar = fill(s.name).split("\n").map(clean).filter(function (l) { return l && AR.test(l); });
+    return ar.length ? ar.join(" ") : plain(s.name);
+  }
+
   function waLink(s) {
     var msg = fill(TEXTS.message)
-      .split("{service}").join(plain(s.name))
+      .split("{service}").join(arabicName(s))
       .split("{name}").join(form.name.trim())
       .split("{topic}").join(form.topic.trim());
     return "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg);
