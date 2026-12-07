@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+/* ==========================================================================================
+   ✏️  ALL TEXTS AND SETTINGS ARE IN THIS BLOCK. Edit only between here and "END OF TEXTS".
+   ==========================================================================================
+
+   How to edit on GitHub: open index.html, click the pencil ✏️, change the text, then
+   "Commit changes". The page is updated about 1 minute later (reload it on your phone).
+
+   Rules:
+   • Change only the text between the `backticks` or "quotes".
+     Keep every comma, bracket and backtick exactly where it is.
+   • One line here = one line on the page.
+   • Lines with Arabic letters are shown big and bold. Lines without Arabic (German) are shown
+     smaller and lighter, as the translation of the Arabic line just above them.
+   • A line that starts with  #  is a heading.
+   • A line that starts with  •  (or  - ) is a list point.
+   • Put  >  in front of the first line of a paragraph to show that paragraph in a gold box (fees).
+   • An empty line starts a new paragraph.
+   • Phone numbers starting with 0 (for example 0177 5032792) become WhatsApp links by themselves.
+   • {max} becomes the number in maxChars below.
+
+   If you make a mistake (for example a missing comma or backtick), the page shows a red box
+   instead of the services. Then open the file again and fix it, or undo the change:
+   History (clock icon) → the last commit → "Revert".
+   ========================================================================================== */
+
+const SETTINGS = {
+  // The Sheikh's WhatsApp number: digits only, with country code 49, without + or spaces.
+  sheikhNumber: "4915212942508",
+
+  // The longest summary people can type, in characters.
+  maxChars: 450,
+};
+
+const TEXTS = {
+  // At the top of every page.
+  header: `مكتب مسجد الزيتونة لحجز المواعيد
+Terminbüro der Seituna-Moschee`,
+
+  // Start page, above the service buttons.
+  welcome: `السلام عليكم ورحمة الله وبركاته
+Assalamu alaikum wa rahmatullahi wa barakatuh
+
+يرجى اختيار نوع الموعد:
+Bitte wählen Sie Ihr Anliegen:`,
+
+  // The services, in the order they appear on the page.
+  //   id:      short name for the web address (…/#marriage). Small English letters only, never twice the same.
+  //   icon:    rings, papers, question or family. Or put any emoji instead, for example "🕌".
+  //   name:    line 1 Arabic, line 2 German.
+  //   details: what people see after tapping the service (papers, fees, next steps).
+  services: [
+    {
+      id: "marriage",
+      icon: "rings",
+      name: `عقد زواج
+Eheschließung`,
+      details: `# الوثائق المطلوبة لعقد الزواج
+Benötigte Dokumente für die Eheschließung
+يرجى إرسالها مسبقاً عبر واتساب إلى 0152 1294 2508
+Bitte vorab per WhatsApp senden
+
+• بطاقات تعريف العروسين
+Gültige Ausweisdokumente des Brautpaares
+• أسماء الشهود
+Namen der Zeugen
+• قيمة المهر
+Höhe der Brautschenkung
+• اسم ولي الأمر
+Name der Brautvertretung
+• المواعيد المحتملة للعقد
+Wunschtermine der Eheschließung
+
+> # التكاليف
+Kosten
+• في المسجد: 200 €
+In der Moschee: 200 €
+• خارج المسجد: 250 €
+Außerhalb der Moschee: 250 €
+
+أي ترتيبات أخرى لمراسم الاحتفال بالاتفاق مع إدارة المسجد: واتساب 0177 5032792
+Hochzeitsfeier: über die Verwaltung per WhatsApp`,
+    },
+    {
+      id: "divorce",
+      icon: "papers",
+      name: `عقد طلاق
+Scheidung`,
+      details: `# الأوراق المطلوبة لعقد الطلاق
+Benötigte Unterlagen für die Scheidung
+
+• صورة من عقد الزواج
+Kopie des Ehevertrags
+• صورة من جواز سفر الزوج والزوجة
+Kopie der Reisepässe von Ehemann und Ehefrau
+• 2 شهود (من الممكن أن يتولى المسجد توفيرهم)
+2 Zeugen (die Moschee kann sie auf Wunsch stellen)
+• يجب حضور الطرفين
+Beide Ehepartner müssen anwesend sein
+
+> الرسوم: 200 € للمسجد
+Gebühr: 200 € an die Moschee
+
+يتم إرسال الأوراق عبر واتساب، ثم ترتيب موعد مع إمام المسجد.
+Die Unterlagen schicken Sie per WhatsApp, danach wird ein Termin mit dem Imam vereinbart.`,
+    },
+    {
+      id: "fatwa",
+      icon: "question",
+      name: `فتوى فقهية
+Fatwa`,
+      details: `يجيب الشيخ على أسئلتكم الفقهية عبر واتساب.
+Der Sheikh beantwortet Ihre religiösen Fragen per WhatsApp.`,
+    },
+    {
+      id: "family",
+      icon: "family",
+      name: `استشارة أسرية
+Familienberatung`,
+      details: `الاستشارة الأسرية بموعد مع الشيخ، ويتم ترتيب الموعد عبر واتساب.
+Familienberatung nach Termin mit dem Sheikh. Den Termin vereinbaren Sie per WhatsApp.`,
+    },
+  ],
+
+  // The contact box under every service.
+  contact: `# لحجز موعد مع الشيخ
+يرجى كتابة الاسم وملخص الموضوع باختصار (حتى {max} حرفاً)، ثم الضغط على «احجزوا موعداً».`,
+
+  nameLabel: `الاسم`,
+
+  topicLabel: `ملخص الموضوع`,
+
+  // The big green button. It opens the Sheikh's WhatsApp with the message below already typed.
+  button: `احجزوا موعداً`,
+
+  // Under the button.
+  afterButton: `سيفتح واتساب والرسالة جاهزة، فقط اضغطوا على «إرسال».
+
+شكرًا لتعاونكم`,
+
+  // The button that goes back to the list of services.
+  back: `الخدمات
+Alle Dienste`,
+
+  // The message that is typed in WhatsApp for the person.
+  // {service} = the service name, {name} and {topic} = what the person typed (empty if they typed nothing).
+  message: `السلام عليكم
+الخدمة / Anliegen: {service}
+الاسم / Name: {name}
+ملخص الموضوع / Zusammenfassung: {topic}`,
+};
+/* ==========================================  END OF TEXTS  ========================================== */
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتب مسجد الزيتونة لحجز المواعيد · Terminbüro der Seituna-Moschee</title>
+<meta name="description" content="عقد زواج · عقد طلاق · فتوى فقهية · استشارة أسرية | Eheschließung · Scheidung · Fatwa · Familienberatung">
+<meta name="theme-color" content="#00562B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مكتب مسجد الزيتونة لحجز المواعيد · Terminbüro der Seituna-Moschee">
+<meta property="og:description" content="عقد زواج · عقد طلاق · فتوى فقهية · استشارة أسرية | Eheschließung · Scheidung · Fatwa · Familienberatung">
+<meta property="og:url" content="https://mohamedaziz-bousbih.github.io/seituna-termine/">
+<meta property="og:image" content="https://mohamedaziz-bousbih.github.io/seituna-termine/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-display:swap;font-weight:200 1000;
+  src:url(fonts/cairo-arabic.woff2) format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-display:swap;font-weight:200 1000;
+  src:url(fonts/cairo-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cairo';font-style:normal;font-display:swap;font-weight:200 1000;
+  src:url(fonts/cairo-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --g9:#003D24; --g8:#00562B; --g7:#0A6B3A; --g6:#1F7D45;
+  --olive:#679124; --olive-l:#8DB04B;
+  --sage:#C3D69B; --sage-l:#D7E4BD; --sage-xl:#E9F0D8; --cream:#FAFBF4;
+  --gold:#D9A92B; --gold-xl:#FBF3DA; --gold-d:#8A6510;
+  --ink:#16301F; --muted:#4D5F52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);background:var(--cream);
+  -webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;
+  background:linear-gradient(180deg,var(--sage-xl) 0,var(--cream) 340px)}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+
+/* two-language text: Arabic big and bold, German small and light */
+.ar{display:block;font-weight:800}
+.de{display:block;font-weight:500;color:var(--muted);font-size:.8em;line-height:1.4;text-align:right}
+[dir=ltr].de{unicode-bidi:isolate}
+
+/* header */
+header{position:relative;text-align:center;padding:22px 8px 18px;overflow:hidden}
+header svg.pattern{position:absolute;inset:0;width:100%;height:100%;opacity:.09;pointer-events:none}
+header img{position:relative;height:84px;width:auto;display:block;margin:0 auto 10px}
+header h1{position:relative;font-size:1.32rem;line-height:1.45;color:var(--g8)}
+header h1 .de{text-align:center;font-size:.68em;margin-top:2px;letter-spacing:.2px}
+
+/* start page */
+.welcome{text-align:center;margin:4px 0 16px}
+.welcome .block{margin-bottom:10px;font-size:1.08rem}
+.welcome .block:first-child .ar{color:var(--g8)}
+.welcome .de{text-align:center}
+.list{display:grid;gap:12px}
+.svc{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 12px;text-decoration:none;
+  background:#fff;border:1.5px solid var(--sage-l);border-radius:18px;
+  box-shadow:0 4px 14px rgba(0,61,36,.07);transition:transform .12s,box-shadow .12s,border-color .12s;
+  -webkit-tap-highlight-color:transparent}
+.svc:active{transform:scale(.985);border-color:var(--olive)}
+@media (hover:hover){.svc:hover{border-color:var(--olive-l);box-shadow:0 6px 18px rgba(0,61,36,.12)}}
+.svc .txt{flex:1;font-size:1.3rem;line-height:1.35}
+.svc .txt .ar{color:var(--g8)}
+.svc .txt .de{font-size:.7em;margin-top:1px}
+.svc .chev{flex:none;width:22px;height:22px;color:var(--olive)}
+.ico{flex:none;width:54px;height:54px;border-radius:16px;background:var(--olive);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(103,145,36,.3);font-size:28px;line-height:1}
+.ico svg{width:34px;height:34px}
+
+/* service page */
+.back{display:inline-flex;align-items:center;gap:8px;margin:2px 0 14px;padding:8px 14px 8px 16px;border:0;border-radius:999px;
+  background:#fff;box-shadow:0 2px 8px rgba(0,61,36,.08);font:inherit;font-size:1rem;color:var(--g8);cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.back svg{width:18px;height:18px}
+.back .ar{display:inline;font-weight:800}
+.back .de{display:inline;font-size:.82em;margin-right:8px;padding-right:8px;border-right:1.5px solid var(--sage)}
+.shead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.shead h2{font-size:1.55rem;line-height:1.3;color:var(--g8)}
+.shead h2 .de{font-size:.6em;margin-top:2px}
+.card{background:#fff;border-radius:20px;padding:18px 18px 8px;box-shadow:0 6px 20px rgba(0,61,36,.08);margin-bottom:16px}
+.block{margin-bottom:14px;font-size:1.08rem}
+.block p{margin-bottom:6px}
+.block h3{font-size:1.18rem;color:var(--g8);margin-bottom:6px;line-height:1.4}
+.block h3 .de{font-size:.72em}
+.block ul{list-style:none;display:grid;gap:9px}
+.block li{position:relative;padding-right:24px}
+.block li::before{content:"";position:absolute;right:3px;top:.62em;width:9px;height:9px;border-radius:2px;background:var(--olive);transform:rotate(45deg)}
+.block.box{background:var(--gold-xl);border:1.5px solid #EFD995;border-radius:14px;padding:12px 14px}
+.block.box h3{color:var(--gold-d)}
+.block.box li::before{background:var(--gold)}
+.block.box .ar{color:var(--gold-d)}
+.block a{color:var(--g7);font-weight:800;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;white-space:nowrap}
+
+/* contact box */
+.contact{border:2px solid var(--sage-l)}
+.field{margin-bottom:12px}
+.field label{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:0;margin-bottom:5px;font-size:1rem}
+.field label .ar{display:inline;color:var(--g8)}
+.field label .de{display:inline;font-size:.82em;margin-right:8px;padding-right:8px;border-right:1.5px solid var(--sage)}
+input,textarea{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--cream);border:1.5px solid var(--sage);border-radius:12px;padding:10px 12px;outline:none}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--olive);background:#fff;box-shadow:0 0 0 3px rgba(141,176,75,.25)}
+.count{font-size:.82rem;color:var(--muted);text-align:left;margin-top:3px}
+.count.full{color:#A23B1E;font-weight:700}
+.wa{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:6px 0 14px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(180deg,var(--g6),var(--g8));color:#fff;text-decoration:none;text-align:center;
+  box-shadow:0 8px 18px rgba(0,86,43,.3);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.wa:active{transform:scale(.985)}
+.wa svg{flex:none;width:34px;height:34px}
+.wa .ar{font-size:1.4rem;line-height:1.25}
+.wa .de{color:#DCEBD0;font-size:.9rem;text-align:center}
+.after .de,.after .ar{text-align:center}
+.after .block{font-size:1rem}
+.after .block:last-child .ar{color:var(--olive)}
+
+.err{background:#FDECEA;border:2px solid #E0A196;color:#7A2414;border-radius:16px;padding:16px;margin:10px 0;font-size:1rem}
+.err a{color:#7A2414;font-weight:800}
+.fade{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.svc,.wa{transition:none}}
+@media (min-width:480px){header img{height:96px}header h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="pattern" aria-hidden="true"><defs>
+    <pattern id="leaf" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <g fill="#3F6E12">
+        <ellipse cx="34" cy="34" rx="18" ry="6" transform="rotate(35 34 34)"/>
+        <ellipse cx="52" cy="25" rx="15" ry="5" transform="rotate(-25 52 25)"/>
+        <ellipse cx="108" cy="100" rx="18" ry="6" transform="rotate(-40 108 100)"/>
+        <ellipse cx="90" cy="110" rx="13" ry="4.5" transform="rotate(20 90 110)"/>
+        <circle cx="125" cy="34" r="4" fill="#00562B"/>
+      </g>
+    </pattern></defs><rect width="100%" height="100%" fill="url(#leaf)"/></svg>
+  <img src="logo.png" alt="مسجد الزيتونة · Seituna-Kulturverein" width="387" height="200">
+  <h1 id="title"></h1>
+</header>
+<main class="wrap" id="app"></main>
+<noscript><div class="wrap"><div class="err">للتواصل مع الشيخ عبر واتساب: <a href="https://wa.me/4915212942508">0152 1294 2508</a><br>
+Kontakt zum Sheikh per WhatsApp: <a href="https://wa.me/4915212942508">0152 1294 2508</a></div></div></noscript>
+
+<script>
+/* ---------- The program. Nothing to edit below this line. ---------- */
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var FALLBACK_NUMBER = "4915212942508";
+
+  // If the texts block has a mistake, show a clear message and still offer the Sheikh's WhatsApp.
+  if (typeof TEXTS === "undefined" || typeof SETTINGS === "undefined" || !TEXTS || !Array.isArray(TEXTS.services)) {
+    var n = (typeof SETTINGS !== "undefined" && SETTINGS && SETTINGS.sheikhNumber) || FALLBACK_NUMBER;
+    app.innerHTML = '<div class="err"><b>The texts block in index.html has a mistake</b> (often a missing comma or backtick). ' +
+      'Open index.html on GitHub and fix it, or undo the last change.<br><br>' +
+      'للتواصل مع الشيخ عبر واتساب / Kontakt zum Sheikh per WhatsApp: <a href="https://wa.me/' + n + '">WhatsApp</a></div>';
+    return;
+  }
+
+  var MAX = parseInt(SETTINGS.maxChars, 10) || 450;
+  var NUMBER = String(SETTINGS.sheikhNumber || FALLBACK_NUMBER).replace(/\D/g, "");
+  var AR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
+
+  var ICONS = {
+    rings: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"><circle cx="18" cy="29" r="10"/><circle cx="30" cy="29" r="10"/><path d="M30 8.5l3.5 4-3.5 4-3.5-4z"/></svg>',
+    papers: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M13 6h15l8 8v28H13z"/><path d="M28 6v8h8"/><path d="M18.5 23h12M18.5 29h12M18.5 35h7"/></svg>',
+    question: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 9h34v24H24l-9 7v-7H7z"/><path d="M19.5 17.5a4.5 4.5 0 1 1 6.3 4.1c-1.1.5-1.8 1.4-1.8 2.6v.6"/><circle cx="24" cy="29.3" r="1.2" fill="#fff" stroke="none"/></svg>',
+    family: '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><circle cx="17" cy="15" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 39c0-7 5.4-12.5 12-12.5S29 32 29 39"/><path d="M27.5 30.5c1.5-2 3.5-3 6-3 5 0 9 4.5 9 11"/></svg>'
+  };
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  var BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  var WA = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<path transform="translate(8.6 8.6) scale(.62)" fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fill(s) { return String(s == null ? "" : s).split("{max}").join(String(MAX)); }
+
+  // 0152 1294 2508 -> WhatsApp link. Kept left-to-right so the digit groups stay in order inside Arabic.
+  function linkify(html) {
+    return html.replace(/(^|[^\d])(0\d[\d ]{7,14}\d)(?!\d)/g, function (m, pre, num) {
+      var d = num.replace(/ /g, "");
+      if (d.length < 10 || d.length > 13) return m;
+      return pre + '<a href="https://wa.me/49' + d.slice(1) + '" dir="ltr">' + num + "</a>";
+    });
+  }
+  function clean(line) {
+    return line.replace(/^\*(.+)\*$/, "$1").replace(/^_(.+)_$/, "$1").trim();
+  }
+  function lineHtml(text, isAr) {
+    var t = linkify(esc(text));
+    return isAr ? '<span class="ar">' + t + "</span>" : '<span class="de" lang="de" dir="ltr">' + t + "</span>";
+  }
+
+  // Short two-language text (title, labels, button): Arabic lines then German lines.
+  function pair(text) {
+    return fill(text).split("\n").map(function (l) { return clean(l); }).filter(Boolean)
+      .map(function (l) { return lineHtml(l, AR.test(l)); }).join("");
+  }
+  function plain(text, joiner) {
+    return fill(text).split("\n").map(clean).filter(Boolean).join(joiner || " | ");
+  }
+
+  // Longer text with the editing rules (#, •, >, empty line).
+  function rich(text) {
+    var blocks = [], cur = null;
+    fill(text).split("\n").forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { cur = null; return; }
+      if (!cur) { cur = { box: false, items: [] }; blocks.push(cur); }
+      if (line.charAt(0) === ">") { if (!cur.items.length) cur.box = true; line = line.slice(1).trim(); }
+      var kind = "p";
+      if (/^#/.test(line)) { kind = "h"; line = line.replace(/^#+\s*/, ""); }
+      else if (/^[•·\-–]\s*/.test(line)) { kind = "li"; line = line.replace(/^[•·\-–]\s*/, ""); }
+      line = clean(line);
+      if (!line) return;
+      var isAr = AR.test(line), last = cur.items[cur.items.length - 1];
+      if (!isAr && last && last.ar) { last.de.push(line); return; }
+      cur.items.push(isAr ? { kind: kind, ar: line, de: [] } : { kind: kind, ar: null, de: [line] });
+    });
+    return blocks.map(function (b) {
+      var html = "", list = [];
+      function flush() { if (list.length) { html += "<ul>" + list.join("") + "</ul>"; list = []; } }
+      b.items.forEach(function (it) {
+        var inner = (it.ar ? lineHtml(it.ar, true) : "") + it.de.map(function (d) { return lineHtml(d, false); }).join("");
+        if (it.kind === "li") { list.push("<li>" + inner + "</li>"); return; }
+        flush();
+        html += it.kind === "h" ? "<h3>" + inner + "</h3>" : "<p>" + inner + "</p>";
+      });
+      flush();
+      return '<div class="block' + (b.box ? " box" : "") + '">' + html + "</div>";
+    }).join("");
+  }
+
+  function icon(name) {
+    if (ICONS[name]) return '<span class="ico" aria-hidden="true">' + ICONS[name] + "</span>";
+    return '<span class="ico" aria-hidden="true">' + esc(name || "") + "</span>";
+  }
+
+  var services = TEXTS.services.filter(function (s) { return s && s.id; });
+  var baseTitle = plain(TEXTS.header, " · ");
+  var form = { name: "", topic: "" };
+  var openedFromList = false;
+
+  document.getElementById("title").innerHTML = pair(TEXTS.header);
+
+  function showList() {
+    document.title = baseTitle;
+    app.innerHTML = '<div class="fade"><div class="welcome">' + rich(TEXTS.welcome) + "</div>" +
+      '<nav class="list">' + services.map(function (s) {
+        return '<a class="svc" href="#' + encodeURIComponent(s.id) + '">' + icon(s.icon) +
+          '<span class="txt">' + pair(s.name) + "</span>" + CHEV + "</a>";
+      }).join("") + "</nav></div>";
+  }
+
+  function waLink(s) {
+    var msg = fill(TEXTS.message)
+      .split("{service}").join(plain(s.name))
+      .split("{name}").join(form.name.trim())
+      .split("{topic}").join(form.topic.trim());
+    return "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg);
+  }
+
+  function showService(s) {
+    document.title = plain(s.name) + " · " + baseTitle;
+    app.innerHTML = '<div class="fade">' +
+      '<button class="back" type="button">' + BACK + pair(TEXTS.back) + "</button>" +
+      '<div class="shead">' + icon(s.icon) + "<h2>" + pair(s.name) + "</h2></div>" +
+      '<section class="card">' + rich(s.details) + "</section>" +
+      '<section class="card contact">' + rich(TEXTS.contact) +
+        '<div class="field"><label for="f-name">' + pair(TEXTS.nameLabel) + "</label>" +
+          '<input id="f-name" type="text" dir="auto" autocomplete="name" maxlength="80"></div>' +
+        '<div class="field"><label for="f-topic">' + pair(TEXTS.topicLabel) + "</label>" +
+          '<textarea id="f-topic" dir="auto" rows="4" maxlength="' + MAX + '"></textarea>' +
+          '<div class="count" dir="ltr" id="f-count"></div></div>' +
+        '<a class="wa" id="f-wa" href="#">' + WA + '<span class="lbl">' + pair(TEXTS.button) + "</span></a>" +
+        '<div class="after">' + rich(TEXTS.afterButton) + "</div>" +
+      "</section></div>";
+
+    var nameEl = document.getElementById("f-name"), topicEl = document.getElementById("f-topic");
+    var countEl = document.getElementById("f-count"), waEl = document.getElementById("f-wa");
+    nameEl.value = form.name; topicEl.value = form.topic;
+    function update() {
+      form.name = nameEl.value; form.topic = topicEl.value;
+      var n = topicEl.value.length;
+      countEl.textContent = n + " / " + MAX;
+      countEl.className = "count" + (n >= MAX ? " full" : "");
+      waEl.href = waLink(s);
+    }
+    nameEl.addEventListener("input", update);
+    topicEl.addEventListener("input", update);
+    update();
+
+    app.querySelector(".back").addEventListener("click", function () {
+      if (openedFromList) { history.back(); return; }
+      history.pushState(null, "", location.pathname + location.search);
+      route();
+    });
+  }
+
+  var current = null;
+  function route() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var s = null;
+    for (var i = 0; i < services.length; i++) if (services[i].id === id) s = services[i];
+    if (s) { openedFromList = current === "list"; showService(s); current = s.id; }
+    else { showList(); current = "list"; openedFromList = false; }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
