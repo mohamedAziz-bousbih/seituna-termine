@@ -237,6 +237,8 @@ header h1 .de{text-align:center;font-size:.68em;margin-top:2px;letter-spacing:.2
   background:#fff;box-shadow:0 2px 8px rgba(0,61,36,.08);font:inherit;font-size:1rem;color:var(--g8);cursor:pointer;
   -webkit-tap-highlight-color:transparent}
 .back svg{width:18px;height:18px}
+.bottom{text-align:center;margin-top:4px}
+.bottom .back{margin:0;padding:12px 22px 12px 24px;font-size:1.08rem;border:1.5px solid var(--sage-l)}
 .back .ar{display:inline;font-weight:800}
 .back .de{display:inline;font-size:.82em;margin-right:8px;padding-right:8px;border-right:1.5px solid var(--sage)}
 .shead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
@@ -448,7 +450,8 @@ Kontakt zum Sheikh per WhatsApp: <a href="https://wa.me/4915212942508">0152 1294
           '<div class="count" dir="ltr" id="f-count"></div></div>' +
         '<a class="wa" id="f-wa" href="#">' + WA + '<span class="lbl">' + pair(TEXTS.button) + "</span></a>" +
         '<div class="after">' + rich(TEXTS.afterButton) + "</div>" +
-      "</section></div>";
+      "</section>" +
+      '<div class="bottom"><button class="back" type="button">' + BACK + pair(TEXTS.back) + "</button></div></div>";
 
     var nameEl = document.getElementById("f-name"), topicEl = document.getElementById("f-topic");
     var countEl = document.getElementById("f-count"), waEl = document.getElementById("f-wa");
@@ -464,10 +467,12 @@ Kontakt zum Sheikh per WhatsApp: <a href="https://wa.me/4915212942508">0152 1294
     topicEl.addEventListener("input", update);
     update();
 
-    app.querySelector(".back").addEventListener("click", function () {
-      if (openedFromList) { history.back(); return; }
-      history.pushState(null, "", location.pathname + location.search);
-      route();
+    Array.prototype.forEach.call(app.querySelectorAll(".back"), function (btn) {
+      btn.addEventListener("click", function () {
+        if (openedFromList) { history.back(); return; }
+        history.pushState(null, "", location.pathname + location.search);
+        route();
+      });
     });
   }
 
